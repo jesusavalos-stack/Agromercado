@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/Prueba.css">
+    <link rel="stylesheet" href="CSS/fontello.css">
+    <link rel="stylesheet" href="CSS/admin.css?v=4">
+    <title>Vender Producto | AgroMercado</title>
+</head>
+<body>
+
+    <header>
+        <div class="contenedor-header">
+            <div class="logo">
+                <img src="IMG/LOGO-CBTA-COLOR.png" alt="Logo CBTA">
+            </div>
+            <a class="btn-volver" href="index.html">← Volver al inicio</a>
+        </div>
+    </header>
+
+    <section id="contenido">
+        <div class="contenedor-formulario">
+            <h2>Publicar un producto en AgroMercado</h2>
+            <p class="subtitulo-form">Completa los datos para registrar tu producto en el catálogo institucional.</p>
+
+            <form id="form-vender-producto" class="form-agro">
+                <fieldset>
+                    <legend>1. Información del Productor / Vendedor</legend>
+                    <div class="campo-grupo">
+                        <label for="nombre-vendedor">Nombre del vendedor o área *</label>
+                        <input type="text" id="nombre-vendedor" name="nombre_vendedor" placeholder="Ej. Invernadero CBTA 197 / Juan Pérez" required>
+                    </div>
+                    <div class="fila-doble">
+                        <div class="campo-grupo">
+                            <label for="telefono-vendedor">Teléfono de contacto *</label>
+                            <input type="tel" id="telefono-vendedor" name="telefono" placeholder="Ej. 644-243-2596" required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="correo-vendedor">Correo institucional o personal *</label>
+                            <input type="email" id="correo-vendedor" name="correo" placeholder="ejemplo@cbta197.edu.mx" required>
+                        </div>
+                    </div>
+                    <div class="campo-grupo">
+                        <label for="ubicacion-vendedor">Ubicación *</label>
+                        <input type="text" id="ubicacion-vendedor" name="ubicacion" value="Providencia, Ciudad Obregón, Sonora" required>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>2. Detalles del Producto</legend>
+                    <div class="campo-grupo">
+                        <label for="nombre-producto">Nombre del producto *</label>
+                        <input type="text" id="nombre-producto" name="nombre_producto" placeholder="Ej. Tomate Saladette fresco" required>
+                    </div>
+                    <div class="fila-doble">
+                        <div class="campo-grupo">
+                            <label for="precio-producto">Precio ($ MXN) *</label>
+                            <input type="number" id="precio-producto" name="precio" step="0.01" min="0.50" placeholder="Ej. 25.00" required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="unidad-producto">Unidad de venta *</label>
+                            <select id="unidad-producto" name="unidad" required>
+                                <option value="kg">Kilogramo (kg)</option>
+                                <option value="pieza">Pieza / Unidad</option>
+                                <option value="manojo">Manojo</option>
+                                <option value="caja">Caja / Reja</option>
+                                <option value="bolsa">Bolsa</option>
+                                <option value="litro">Litro</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="fila-doble">
+                        <div class="campo-grupo">
+                            <label for="stock-producto">Cantidad disponible (Stock) *</label>
+                            <input type="number" id="stock-producto" name="stock" min="1" value="10" required>
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="imagen-producto">Fotografía del producto</label>
+                            <input type="file" id="imagen-producto" name="imagen" accept="image/*">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="btn-publicar">Publicar producto</button>
+            </form>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <h2>CBTA 197</h2>
+        <h3>Institución Educativa</h3>
+        <p>“Nuestra misión es preparar a jóvenes como tú para que descubran su potencial, construyan su futuro y aporten positivamente a su comunidad.”</p>
+        <div class="logos-gobierno">
+            <img src="IMG/LOGO-SEMS.png" alt="Logo SEMS">
+            <img src="IMG/LOGO-DGETAYCM.png" alt="Logo DGETAyCM">
+            <img src="IMG/LOGO-SEP.png" alt="Logo SEP">
+        </div>
+        <p class="texto-suave">
+            Copyright © 2026 www.cbta197.edu.mx | Todos los Derechos Reservados
+        </p>
+    </footer>
+
+    <script src="js/vender.js?v=6"></script>
+</body>
+</html>
