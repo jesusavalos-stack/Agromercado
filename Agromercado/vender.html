@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="CSS/Prueba.css">
+  <link rel="stylesheet" href="CSS/fontello.css">
+  <title>Vender Producto | AgroMercado</title>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor-header">
+      <div class="logo">
+        <img src="IMG/LOGO-CBTA-COLOR.png" alt="Logo CBTA">
+      </div>
+      <a class="btn-volver" href="index.html">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <section id="contenido">
+    <div class="contenedor-formulario">
+      <h2>Publicar un producto para venta</h2>
+      <p>Completa el siguiente informe técnico-comercial para registrar tu cosecha o producto en AgroMercado.</p>
+
+      <form id="form-vender-producto" class="form-agro">
+        <fieldset>
+          <legend>1. Información del Productor / Vendedor</legend>
+          <div class="campo-grupo">
+            <label for="nombre-vendedor">Nombre del vendedor o área *</label>
+            <input type="text" id="nombre-vendedor" placeholder="Ej. Invernadero CBTA 197 / Juan Pérez" required>
+          </div>
+          <div class="fila-doble">
+            <div class="campo-grupo">
+              <label for="telefono-vendedor">Teléfono de contacto *</label>
+              <input type="tel" id="telefono-vendedor" placeholder="Ej. 644-243-2596" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="correo-vendedor">Correo institucional o personal *</label>
+              <input type="email" id="correo-vendedor" placeholder="ejemplo@cbta197.edu.mx" required>
+            </div>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Detalles del Producto</legend>
+          <div class="fila-doble">
+            <div class="campo-grupo">
+              <label for="nombre-producto">Nombre del producto *</label>
+              <input type="text" id="nombre-producto" placeholder="Ej. Tomate Saladette" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="categoria">Categoría *</label>
+              <select id="categoria" required>
+                <option value="">Selecciona una categoría...</option>
+                <option value="Hortaliza">Hortaliza</option>
+                <option value="Frutas">Frutas</option>
+                <option value="Verduras">Verduras</option>
+                <option value="Granos y Semillas">Granos y Semillas</option>
+                <option value="Productos Procesados">Productos Procesados</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fila-triple">
+            <div class="campo-grupo">
+              <label for="precio">Precio unitario ($ MXN) *</label>
+              <input type="number" id="precio" step="0.50" min="1" placeholder="38.50" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="unidad">Unidad de medida *</label>
+              <select id="unidad" required>
+                <option value="Kg">Kilogramo (Kg)</option>
+                <option value="Ramo">Ramo / Manojo</option>
+                <option value="Pieza">Pieza</option>
+                <option value="Caja">Caja / Reja</option>
+                <option value="Litro">Litro</option>
+              </select>
+            </div>
+            <div class="campo-grupo">
+              <label for="stock">Cantidad disponible (Stock) *</label>
+              <input type="number" id="stock" min="1" placeholder="50" required>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="imagen-producto">Fotografía del producto *</label>
+            <input type="file" id="imagen-producto" accept="image/*" required>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>3. Informe de Cosecha y Calidad</legend>
+          <div class="fila-doble">
+            <div class="campo-grupo">
+              <label for="fecha-cosecha">Fecha de cosecha / elaboración *</label>
+              <input type="date" id="fecha-cosecha" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="fecha-caducidad">Fecha estimada de caducidad *</label>
+              <input type="date" id="fecha-caducidad" required>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="metodo-cultivo">Método de producción</label>
+            <select id="metodo-cultivo">
+              <option value="Invernadero">Invernadero controlado</option>
+              <option value="Campo abierto">Campo abierto tradicional</option>
+              <option value="Organico">Orgánico / Libre de pesticidas</option>
+              <option value="Hidroponia">Hidroponía</option>
+            </select>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="descripcion">Descripción e informe adicional del producto *</label>
+            <textarea id="descripcion" rows="4" placeholder="Describe el estado de maduración, tamaño, cuidados o condiciones de entrega..." required></textarea>
+          </div>
+        </fieldset>
+
+        <div class="acciones-formulario">
+          <button type="submit" class="btn-enviar-informe">Enviar informe y publicar producto</button>
+        </div>
+      </form>
+
+      <div id="mensaje-exito" class="alerta-exito oculto">
+        <h3>¡Informe enviado correctamente!</h3>
+        <p id="resumen-envio"></p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="footer">
+    <h2>CBTA 197</h2>
+    <h3>Institución Educativa</h3>
+    <p>“Nuestra misión es preparar a jóvenes como tú para que se conviertan en profesionales altamente capacitados y comprometidos con el desarrollo sostenible de la industria agropecuaria.”</p>
+    <div class="logos-gobierno">
+      <img src="/IMG/LOGO-SEMS.png" alt="Logo SEMS">
+      <img src="/IMG/LOGO-DGETAYCM.png" alt="Logo DGETAyCM">
+      <img src="/IMG/LOGO-SEP.png" alt="Logo SEP">
+    </div>
+    <p class="texto-suave">
+      Copyright © 2026 www.cbta197.edu.mx | Todos los Derechos Reservados
+    </p>
+  </footer>
+
+  <script src="js/vender.js"></script>
+</body>
+</html>
