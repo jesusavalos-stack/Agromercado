@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/Prueba.css">
+    <link rel="stylesheet" href="CSS/fontello.css">
+    <link rel="stylesheet" href="CSS/admin.css?v=4">
+    <title>Mi Perfil de Administrador | AgroMercado</title>
+</head>
+<body>
+
+    <header>
+        <div class="contenedor-header">
+            <div class="logo">
+                <a href="index.html">
+                    <img src="IMG/LOGO-CBTA-COLOR.png" alt="Logo CBTA">
+                </a>
+            </div>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <a class="btn-volver" href="Admin.html" style="background: #ffffff !important; color: #0e7a5a !important;">
+                    ➕ Nuevo producto
+                </a>
+                <a class="btn-volver" href="index.html">← Volver a la tienda</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="contenido">
+        <div class="contenedor-formulario">
+            <div class="admin-top">
+                <div>
+                    <h2 style="border: none; padding: 0; margin: 0;">Perfil de Administrador / Vendedor</h2>
+                    <p style="margin: 4px 0 0 0; color: #2d473b;">Edita la información de tu área o publica un nuevo producto en el catálogo.</p>
+                </div>
+                <a href="Admin.html" style="background: #0e7a5a; color: #fff; padding: 12px 20px; border-radius: 10px; text-decoration: none; font-weight: 700; white-space: nowrap;">
+                    ➕ Nuevo producto
+                </a>
+            </div>
+
+            <form id="form-editar-perfil-admin">
+                <div>
+                    <label for="edit-admin-nombre">Nombre del Área o Productor *</label>
+                    <input type="text" id="edit-admin-nombre" required>
+                </div>
+
+                <div>
+                    <label for="edit-admin-telefono">Teléfono de contacto *</label>
+                    <input type="tel" id="edit-admin-telefono" required>
+                </div>
+
+                <div>
+                    <label for="edit-admin-correo">Correo electrónico *</label>
+                    <input type="email" id="edit-admin-correo" required>
+                </div>
+
+                <div>
+                    <label for="edit-admin-ubicacion">Ubicación *</label>
+                    <input type="text" id="edit-admin-ubicacion" required>
+                </div>
+
+                <div class="campo-completo" style="grid-column: 1 / -1;">
+                    <label for="edit-admin-horario">Horario de atención *</label>
+                    <input type="text" id="edit-admin-horario" required>
+                </div>
+
+                <div class="campo-completo">
+                    <label for="edit-admin-descripcion">Descripción de tu perfil *</label>
+                    <textarea id="edit-admin-descripcion" required></textarea>
+                </div>
+
+                <button type="submit">💾 Guardar cambios del perfil</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const perfilAdmin = JSON.parse(localStorage.getItem("perfilAdminAgro"));
+            if (!perfilAdmin) {
+                window.location.href = "crear-perfil-admin.html";
+                return;
+            }
+
+            document.getElementById("edit-admin-nombre").value = perfilAdmin.nombre || "";
+            document.getElementById("edit-admin-telefono").value = perfilAdmin.telefono || "";
+            document.getElementById("edit-admin-correo").value = perfilAdmin.correo || "";
+            document.getElementById("edit-admin-ubicacion").value = perfilAdmin.ubicacion || "";
+            document.getElementById("edit-admin-horario").value = perfilAdmin.horario || "";
+            document.getElementById("edit-admin-descripcion").value = perfilAdmin.descripcion || "";
+
+            document.getElementById("form-editar-perfil-admin").addEventListener("submit", (e) => {
+                e.preventDefault();
+                const perfilActualizado = {
+                    nombre: document.getElementById("edit-admin-nombre").value.trim(),
+                    telefono: document.getElementById("edit-admin-telefono").value.trim(),
+                    correo: document.getElementById("edit-admin-correo").value.trim(),
+                    ubicacion: document.getElementById("edit-admin-ubicacion").value.trim(),
+                    horario: document.getElementById("edit-admin-horario").value.trim(),
+                    descripcion: document.getElementById("edit-admin-descripcion").value.trim()
+                };
+                localStorage.setItem("perfilAdminAgro", JSON.stringify(perfilActualizado));
+                alert("¡Cambios del perfil guardados correctamente!");
+            });
+        });
+    </script>
+</body>
+</html>
